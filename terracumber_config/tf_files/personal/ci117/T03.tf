@@ -1,4 +1,4 @@
-// spec #117 comparison T03: server and proxy knobs: smaller disk, no large deployment, optional containers off, release updates, vim on a SLES minion, classic salt on the sshminion (Salt-valid: vim on the SL Micro server and the classic minion on Ubuntu fail on the Salt side)
+// spec #117 comparison T03: server and proxy knobs: smaller disk, no large deployment, optional containers off (tftp, coco, hub_api; saline stays on because the sanity check asserts uyuni-saline-0), release updates, vim on a SLES minion, classic salt on the sshminion (Salt-valid: vim on the SL Micro server and the classic minion on Ubuntu fail on the Salt side)
 // Same file runs on the Salt side (nanuk) and the Ansible side (apprentice); only sumaform_ref differs.
 // Base: main_51.tf. See /home/claude/workspace/output/ansible-117-compare-plan.md
 
@@ -62,7 +62,7 @@ module "cucumber_testsuite" {
 
   ## Add extra containers
   deploy_tftp              = false
-  deploy_saline            = false
+  deploy_saline            = true
   deploy_coco_attestation  = false
   deploy_hub_api           = false
 
