@@ -71,7 +71,7 @@ module "cucumber_testsuite" {
   # when changing images, please also keep in mind to adjust the image matrix in the "Used image versions" section of the README.
   host_settings = {
     controller = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       provider_settings = {
         mac       = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["controller"]
         vcpu = 4
@@ -79,7 +79,7 @@ module "cucumber_testsuite" {
       }
     }
     server_containerized = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       image = "slmicro61o"
       provider_settings = {
         mac = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["server"]
@@ -94,7 +94,7 @@ module "cucumber_testsuite" {
 
     }
     proxy_containerized = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       image = "slmicro61o"
       provider_settings = {
         mac = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["proxy"]
@@ -107,7 +107,7 @@ module "cucumber_testsuite" {
       container_tag = "latest"
     }
     suse_minion = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       image = "sles15sp7o"
       provider_settings = {
         mac = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["suse-minion"]
@@ -122,10 +122,10 @@ module "cucumber_testsuite" {
         vcpu = 2
         memory = 2048
       }
-      additional_packages = [ "iptables", "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "iptables", "bash", "coreutils", "findutils", "diffutils", "gzip" ]
     }
     rhlike_minion = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       image = "rocky8o"
       provider_settings = {
         mac    = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["rhlike-minion"]
@@ -136,7 +136,7 @@ module "cucumber_testsuite" {
       }
     }
     deblike_minion = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       image = "ubuntu2404o"
       provider_settings = {
         mac = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["deblike-minion"]
@@ -145,7 +145,7 @@ module "cucumber_testsuite" {
       }
     }
     build_host = {
-      additional_packages = [ "bash", "coreutils", "findutils", "diffutils" ]
+      additional_packages = [ "bash", "coreutils", "findutils", "diffutils", "gzip" ]
       image = "sles15sp7o"
       provider_settings = {
         mac    = var.ENVIRONMENT_CONFIGURATION[var.ENVIRONMENT].mac["build-host"]
