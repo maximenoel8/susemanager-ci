@@ -9,7 +9,7 @@ ENVIRONMENT_CONFIGURATION = {
   server_containerized = {
     mac                       = "aa:b2:92:42:00:b1"
     name                      = "server"
-    image                     = "tumbleweedo"
+    image                     = "slmicro61o"
     string_registry           = true
     memory                    = 32768
     vcpu                      = 8
@@ -24,7 +24,7 @@ ENVIRONMENT_CONFIGURATION = {
   server2_containerized = {
     mac                 = "aa:b2:92:42:00:b3"
     name                = "prh1"
-    image               = "tumbleweedo"
+    image               = "slmicro61o"
     string_registry     = true
     deploy_hub_api      = false
     skip_server_install = true
@@ -33,7 +33,7 @@ ENVIRONMENT_CONFIGURATION = {
   proxy_containerized = {
     mac             = "aa:b2:92:42:00:b2"
     name            = "proxy"
-    image           = "tumbleweedo"
+    image           = "slmicro61o"
     string_registry = true
     memory          = 2048
     vcpu            = 2
@@ -41,13 +41,13 @@ ENVIRONMENT_CONFIGURATION = {
   }
 
   # Standard Minions
-  tumbleweed_minion = {
+  sles15sp7_minion = {
     mac    = "aa:b2:92:42:00:b6"
     name   = "suse-minion"
     memory = 2048
     vcpu   = 2
   }
-  tumbleweed_sshminion = {
+  sles15sp7_sshminion = {
     mac    = "aa:b2:92:42:00:b8"
     name   = "suse-sshminion"
     memory = 2048
@@ -77,7 +77,7 @@ ENVIRONMENT_CONFIGURATION = {
     terminal_product      = "Genuine"
     terminal_private_ip   = 4
   }
-  product_version = "uyuni-master"
+  product_version = "5.1-nightly"
   name_prefix     = "mlm-ci-52-hubtesting-"
   url_prefix      = "https://jenkins.mgr.suse.de/job/manager-5.2-dev-acceptance-tests-hubtesting"
 }
@@ -87,7 +87,7 @@ BASE_CONFIGURATIONS = {
     bridge             = "br0"
     hypervisor         = "suma-01.mgr.suse.de"
     additional_network = "192.168.153.0/24"
-    images             = ["tumbleweedo", "opensuse160o", "sles15sp7o", "rocky10o", "ubuntu2404o"]
+    images             = ["slmicro61o", "opensuse160o", "sles15sp7o", "rocky10o", "ubuntu2404o"]
   }
 }
 MAIL_SUBJECT          = "Results 5.2-PRG hubtesting $status: $tests scenarios ($failures failed, $errors errors, $skipped skipped, $passed passed)"
