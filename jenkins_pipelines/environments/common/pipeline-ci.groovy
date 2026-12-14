@@ -120,6 +120,27 @@ def run(params) {
                 "./terracumber-cli ${common_params} --logfile ${resultdirbuild}/testsuite.log --runstep cucumber --cucumber-cmd '${safePrefix}cd /root/spacewalk/testsuite; ${env.exports} rake ${rake_target}'"
             }
 
+            // bsc#1291946: record report_db_sslrootcert on the server and on server2 at a fixed point,
+            // to see whether it is already empty after deployment or changes later. Reads rhn.conf
+            // from the host side of the container volume, so there is no mgrctl quoting. A probe
+            // never fails the build (returnStatus, and any exception is swallowed).
+            def probeReportCa = { String label ->
+                if (runtime != 'podman') {
+                    return // the volume path below only exists on podman servers (not RKE2)
+                }
+                try {
+                    def etcRhn = '/var/lib/containers/storage/volumes/etc-rhn/_data'
+                    sh script: "./terracumber-cli ${common_params} --logfile ${resultdirbuild}/testsuite.log --runstep cucumber " +
+                        "--cucumber-cmd 'echo === report_db_sslrootcert probe: ${label}; " +
+                        "for h in \$SERVER \$SERVER2; do echo == \$h; " +
+                        "ssh -o BatchMode=yes -o ConnectTimeout=20 root@\$h grep -E ^report_db_sslrootcert ${etcRhn}/rhn.conf; " +
+                        "ssh -o BatchMode=yes -o ConnectTimeout=20 root@\$h ls -l --time-style=full-iso ${etcRhn}; done; true'",
+                        returnStatus: true
+                } catch (Exception e) {
+                    println("report_db_sslrootcert probe '${label}' skipped: ${e}")
+                }
+            }
+
             try {
                 stage('Clone terracumber, susemanager-ci') {
                     if (showProductChanges) {
@@ -267,6 +288,7 @@ def run(params) {
                 }
 
                 stage('Sanity Check') {
+                    probeReportCa('after-deploy')
                     withIdleTimeout {
                         sh cucumberCmd('cucumber:sanity_check')
 
@@ -351,7 +373,9 @@ def run(params) {
                         // Other jobs run the whole hub set; only the reference job narrows it by scope.
                         // Its functional_scopes is a plain string, so it is valid on cron builds too.
                         def hubTags = isReference ? scopes.toTags(params.functional_scopes, false) : ''
+                        probeReportCa('before-hub')
                         runRake('cucumber:hub_server_to_server', runHub, hubTags)
+                        probeReportCa('after-hub')
                     }
                     if (!isReference) {
                         stage('Secondary - Finalize') {
